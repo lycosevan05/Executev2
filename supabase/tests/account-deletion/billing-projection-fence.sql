@@ -53,7 +53,7 @@ set search_path = pg_catalog, pg_temp
 as $$
 begin
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'Billing projection requires a fresh snapshot' using errcode = '40001';
+    raise exception 'Billing projection requires a fresh snapshot' using errcode = 'PT409';
   end if;
   if not exists (select from execute_deletion_private.billing_projection_fence_key where singleton) then
     raise exception 'Billing projection fence is unavailable' using errcode = '55000';
@@ -108,13 +108,13 @@ begin
     raise exception 'Invalid billing-fence request' using errcode = '22023';
   end if;
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'Billing fence requires a fresh snapshot' using errcode = '40001';
+    raise exception 'Billing fence requires a fresh snapshot' using errcode = 'PT409';
   end if;
   perform 1 from auth.users
     where id = p_owner_id and email = p_email
     for share;
   if not found then
-    raise exception 'Account identity changed during billing preflight' using errcode = '40001';
+    raise exception 'Account identity changed during billing preflight' using errcode = 'PT409';
   end if;
 
   normalized := lower(btrim(p_email));
@@ -166,7 +166,7 @@ begin
   select coalesce(jsonb_agg(item order by item->>'id'), '[]'::jsonb) into expected
     from jsonb_array_elements(p_rows) as snapshots(item);
   if actual is distinct from expected then
-    raise exception 'Billing projections changed during preflight' using errcode = '40001';
+    raise exception 'Billing projections changed during preflight' using errcode = 'PT409';
   end if;
 
   insert into execute_deletion_private.closed_billing_identity (email_fingerprint, owner_fingerprint)

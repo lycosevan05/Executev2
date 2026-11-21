@@ -59,7 +59,7 @@ begin
   begin
     perform public.finish_guarded_stripe_checkout_drain(fixture_owner,email,'[]');
     raise exception 'Changed inventory finished successfully';
-  exception when serialization_failure then null;
+  exception when sqlstate 'PT409' then null;
   end;
   if not public.finish_guarded_stripe_checkout_drain(fixture_owner,email,observed) then
     raise exception 'Checkout drain did not finish';

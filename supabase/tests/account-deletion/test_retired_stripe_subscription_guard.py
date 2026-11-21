@@ -87,7 +87,7 @@ def check_retirement(db):
         db,
         reconcile(WRITER_EMAIL, revision, "sub_writer_recent"),
         retirement(WRITER_FIRST, WRITER_ROW, WRITER_EMAIL, "sub_writer_initial"),
-        "40001",
+        "PT409",
     )
     assert db.sql(f"""
       select data->>'stripe_subscription_id' from public.user_subscriptions

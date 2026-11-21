@@ -40,7 +40,7 @@ begin
   -- snapshot taken before the retirement lock could otherwise hide a marker.
   if exists (select from execute_deletion_private.stripe_subscription_fingerprints(new.data)) then
     if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-      raise exception 'Stripe projection requires a fresh snapshot' using errcode = '40001';
+      raise exception 'Stripe projection requires a fresh snapshot' using errcode = 'PT409';
     end if;
     if exists (
       select from execute_deletion_private.stripe_subscription_fingerprints(new.data) as ref(fingerprint)
@@ -85,7 +85,7 @@ begin
     where id = p_owner_id and email is not distinct from p_email
     for share;
   if not found then
-    raise exception 'Account identity changed during deletion' using errcode = '40001';
+    raise exception 'Account identity changed during deletion' using errcode = 'PT409';
   end if;
   -- A writer that commits first is visible to the snapshot check below. A
   -- writer arriving second cannot enter the trigger until markers are durable.
@@ -119,14 +119,14 @@ begin
            where nullif(value, '') is not null and value <> p_email
          )
        )) then
-      raise exception 'Subscription changed during account deletion' using errcode = '40001';
+      raise exception 'Subscription changed during account deletion' using errcode = 'PT409';
     end if;
     insert into execute_deletion_private.retired_stripe_subscription (fingerprint)
       select execute_deletion_private.stripe_subscription_fingerprints(existing_row.data)
       on conflict do nothing;
     delete from public.user_subscriptions where id = existing_row.id;
     if not found then
-      raise exception 'Subscription deletion was incomplete' using errcode = '40001';
+      raise exception 'Subscription deletion was incomplete' using errcode = 'PT409';
     end if;
     removed := removed + 1;
   end loop;

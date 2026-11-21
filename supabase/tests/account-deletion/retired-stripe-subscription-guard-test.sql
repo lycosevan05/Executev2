@@ -41,7 +41,7 @@ begin
     perform public.retire_account_stripe_subscription_rows(account_id, email,
       jsonb_build_array(snapshot, snapshot || jsonb_build_object('id', foreign_row_id)));
     raise exception 'A mixed-owner snapshot unexpectedly succeeded';
-  exception when serialization_failure then null;
+  exception when sqlstate 'PT409' then null;
   end;
   if exists (select from execute_deletion_private.retired_stripe_subscription)
      or (select count(*) from public.user_subscriptions where id in (row_id, foreign_row_id)) <> 2 then
@@ -54,7 +54,7 @@ begin
   begin
     perform public.retire_account_stripe_subscription_rows(account_id, email, jsonb_build_array(snapshot));
     raise exception 'An outdated snapshot unexpectedly succeeded';
-  exception when serialization_failure then null;
+  exception when sqlstate 'PT409' then null;
   end;
   if exists (select from execute_deletion_private.retired_stripe_subscription) then
     raise exception 'An outdated snapshot recorded retired references';
@@ -74,7 +74,7 @@ begin
   begin
     perform public.retire_account_stripe_subscription_rows(account_id, email, jsonb_build_array(snapshot));
     raise exception 'A removed Auth UUID unexpectedly authorized deletion';
-  exception when serialization_failure then null;
+  exception when sqlstate 'PT409' then null;
   end;
 
   begin

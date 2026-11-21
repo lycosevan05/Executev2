@@ -37,14 +37,14 @@ set lock_timeout = '5s'
 as $$
 begin
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'Checkout requires a fresh snapshot' using errcode = '40001';
+    raise exception 'Checkout requires a fresh snapshot' using errcode = 'PT409';
   end if;
   if p_owner_id is null or p_email is null or p_email !~ '^[^[:space:]@]+@[^[:space:]@]+$' then
     raise exception 'Invalid checkout identity' using errcode = '22023';
   end if;
   perform 1 from auth.users where id = p_owner_id and email = p_email for update;
   if not found then
-    raise exception 'Checkout identity changed' using errcode = '40001';
+    raise exception 'Checkout identity changed' using errcode = 'PT409';
   end if;
 end;
 $$;
@@ -160,7 +160,7 @@ begin
   select coalesce(jsonb_agg(item order by item->>'dispatch_id'), '[]'::jsonb) into expected
   from jsonb_array_elements(p_rows) as inventory(item);
   if actual is distinct from expected then
-    raise exception 'Checkout inventory changed' using errcode = '40001';
+    raise exception 'Checkout inventory changed' using errcode = 'PT409';
   end if;
   delete from execute_checkout_private.dispatch where owner_id = p_owner_id;
   return true;

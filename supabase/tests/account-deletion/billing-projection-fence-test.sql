@@ -37,7 +37,7 @@ begin
   begin
     perform public.close_account_billing_projection(target, email, expected);
     raise exception 'Stale provider projection accepted for deletion';
-  exception when serialization_failure then null;
+  exception when sqlstate 'PT409' then null;
   end;
   if exists (select from execute_deletion_private.closed_billing_identity) then
     raise exception 'Stale preflight left a durable marker';

@@ -234,8 +234,8 @@ class HostedFixture:
             subject = self.billing_rpc("read_verified_billing_subject", {"p_project": project, **identity})
             if subject != {"state": "retired"}:
                 raise Stop("The billing ledger did not retain its exact retirement marker.")
-        error = self.billing_rpc("apply_verified_billing_projections", billing, (400, 409, 500))
-        if error.get("code") != "40001":
+        error = self.billing_rpc("apply_verified_billing_projections", billing, (409,))
+        if error.get("code") != "PT409":
             raise Stop("The stale billing write was not rejected by the ownership fence.")
         query = urlencode({"owner_id": f"eq.{target['id']}", "select": "id"})
         if self.json("GET", "/rest/v1/user_subscriptions?" + query, 200, admin=True) != []:

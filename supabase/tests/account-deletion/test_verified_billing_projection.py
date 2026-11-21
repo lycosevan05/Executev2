@@ -84,11 +84,11 @@ def test_verified_billing(db):
     print("PASS gated activation, service-only lookup, occupied rollback refusal, and untouched legacy reads")
 
     initial = change(WRITER_FIRST, first, revenuecat_app_user_id=first, owner_email="untrusted@example.invalid")
-    expect_failure(lambda: request(db, apply([initial], "PRODUCTION")), "40001")
+    expect_failure(lambda: request(db, apply([initial], "PRODUCTION")), "PT409")
     expect_failure(lambda: request(db, apply([change(WRITER_FIRST, first, revenuecat_environment="PRODUCTION")])), "23514")
-    expect_failure(lambda: request(db, apply([change(WRITER_FIRST, second)])), "40001")
+    expect_failure(lambda: request(db, apply([change(WRITER_FIRST, second)])), "PT409")
     wrong_email = {**initial, "expected_email": EMAILS[UNRELATED]}
-    expect_failure(lambda: request(db, apply([wrong_email])), "40001")
+    expect_failure(lambda: request(db, apply([wrong_email])), "PT409")
     assert request(db, apply([initial])) == "1"
     observed = subject(db, owner=WRITER_FIRST)["subscription"]
     assert observed["data"] == {
@@ -135,11 +135,11 @@ def test_verified_billing(db):
 
 
     paired = [change(WRITER_FIRST, first, observed["updated_date"], plan="free"), change(DELETION_FIRST, second)]
-    expect_failure(lambda: request(db, apply([paired[0], {**paired[1], "customer_id": first}])), "40001")
+    expect_failure(lambda: request(db, apply([paired[0], {**paired[1], "customer_id": first}])), "PT409")
     assert subject(db, owner=WRITER_FIRST)["subscription"] == observed
     assert subject(db, owner=DELETION_FIRST)["subscription"] is None
     assert request(db, apply(paired)) == "2"
-    expect_failure(lambda: request(db, apply(paired)), "40001")
+    expect_failure(lambda: request(db, apply(paired)), "PT409")
     assert subject(db, owner=WRITER_FIRST)["subscription"]["data"]["plan"] == "free"
     assert subject(db, owner=DELETION_FIRST)["subscription"]["data"]["plan"] == "premium"
     print("PASS atomic multi-owner projections and stale revision refusal")
@@ -176,7 +176,7 @@ def test_verified_billing(db):
     )) from public.user_subscriptions s where s.owner_id='{WRITER_FIRST}'""").replace("'", "''")
     fenced = close(WRITER_FIRST, EMAILS[WRITER_FIRST]).replace("'[]'", f"'{snapshot}'")
     current = subject(db, owner=WRITER_FIRST)["subscription"]
-    overlap(db, fenced, apply([change(WRITER_FIRST, first, current["updated_date"])]), "40001")
+    overlap(db, fenced, apply([change(WRITER_FIRST, first, current["updated_date"])]), "PT409")
     assert subject(db, identifier=first) == {"state": "blocked"}
     assert request(db, retire(WRITER_FIRST)) == "t"
     assert subject(db, identifier=first) == {"state": "retired"}
@@ -215,17 +215,17 @@ def test_verified_billing(db):
     assert subject(db, identifier=second)["state"] == "active"
     expect_failure(
         lambda: request(db, app_store_deletion([{**snapshot[0], "id": UNRELATED}], close_fence=True)),
-        "40001",
+        "PT409",
     )
     assert subject(db, identifier=second)["state"] == "active"
     current = subject(db, owner=DELETION_FIRST)["subscription"]
     overlap(db, app_store_deletion(snapshot, close_fence=True),
-            apply([change(DELETION_FIRST, second, current["updated_date"])]), "40001")
+            apply([change(DELETION_FIRST, second, current["updated_date"])]), "PT409")
     assert subject(db, identifier=second) == {"state": "retired"}
     assert request(db, app_store_deletion(snapshot, close_fence=True)) == "t"
     db.sql(f"delete from public.user_subscriptions where owner_id='{DELETION_FIRST}'")
     assert request(db, app_store_deletion([], close_fence=True)) == "t"
-    expect_failure(lambda: request(db, apply([clean])), "40001")
+    expect_failure(lambda: request(db, apply([clean])), "PT409")
     print("PASS exact App Store Sandbox admission, atomic retirement, stale writer refusal and partial retry")
 
 

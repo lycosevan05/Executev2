@@ -40,11 +40,11 @@ set search_path = pg_catalog
 as $$
 begin
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'Apple grant custody requires a fresh snapshot' using errcode = '40001';
+    raise exception 'Apple grant custody requires a fresh snapshot' using errcode = 'PT409';
   end if;
   perform 1 from auth.users where id = p_owner for update;
   if not found then
-    raise exception 'Apple grant custody requires a live Auth owner' using errcode = '40001';
+    raise exception 'Apple grant custody requires a live Auth owner' using errcode = 'PT409';
   end if;
 end;
 $$;

@@ -6,6 +6,11 @@ declare
   owner_id uuid := gen_random_uuid();
 begin
   begin
+    perform execute_storage_deletion_guard.current_owner_can_upload();
+    raise exception 'Expected Storage admission isolation conflict';
+  exception when sqlstate 'PT409' then null;
+  end;
+  begin
     perform public.begin_account_upload_dispatch(owner_id, 'sample.txt');
     raise exception 'Expected dispatch isolation conflict';
   exception when sqlstate 'PT409' then null;

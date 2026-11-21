@@ -79,7 +79,7 @@ set search_path = pg_catalog, pg_temp
 as $$
 begin
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'RevenueCat identity requires a fresh snapshot' using errcode = '40001';
+    raise exception 'RevenueCat identity requires a fresh snapshot' using errcode = 'PT409';
   end if;
   -- The existing fence takes EXCLUSIVE on this table, so whichever operation
   -- acquires its lock first determines what the next operation can observe.

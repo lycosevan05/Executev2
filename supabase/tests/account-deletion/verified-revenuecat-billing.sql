@@ -219,7 +219,7 @@ begin
        or subject->>'email' is distinct from item->>'expected_email'
        or subject->>'environment' is distinct from p_environment
        or current_revision is distinct from expected_revision then
-      raise exception 'Verified billing ownership or revision changed' using errcode = '40001';
+      raise exception 'Verified billing ownership or revision changed' using errcode = 'PT409';
     end if;
     if nullif(item->'data'->>'revenuecat_app_user_id', '') is not null
        and item->'data'->>'revenuecat_app_user_id' is distinct from subject->>'customer_id' then
@@ -245,7 +245,7 @@ begin
     end if;
     get diagnostics changed = row_count;
     if changed <> 1 then
-      raise exception 'Verified billing write was incomplete' using errcode = '40001';
+      raise exception 'Verified billing write was incomplete' using errcode = 'PT409';
     end if;
     applied := applied + 1;
   end loop;

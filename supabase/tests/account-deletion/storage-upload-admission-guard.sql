@@ -27,7 +27,7 @@ declare
   subject uuid := auth.uid();
 begin
   if current_setting('transaction_isolation') not in ('read committed', 'read uncommitted') then
-    raise exception 'Storage admission requires a fresh snapshot' using errcode = '40001';
+    raise exception 'Storage admission requires a fresh snapshot' using errcode = 'PT409';
   end if;
   perform 1 from auth.users where id = subject for key share;
   if not found then
