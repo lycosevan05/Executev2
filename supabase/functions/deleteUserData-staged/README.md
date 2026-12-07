@@ -7,31 +7,23 @@ production activation mode.
 
 ## Artifact verification
 
-The captured v6 provider bundle SHA-256 is
-`b3f05b26de612852a9a7778cf1f9453b71e243ac8e084f0725b7597f67d9d297`. The
-independently captured source ZIP has SHA-256
-`f3d53503a70affeac88a1ad30255a9a53937dcf13619ab6a2a0ec0e913aa87e7`. The ZIP
-contains three verified source members. The Supabase JS import specifies only
-its major version, and the ZIP supplies neither a resolved dependency lock nor a
-deployment revision. Supabase also documents that its CLI download omits
-dependency configuration.
-[Supabase download and restore guidance](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
+Supabase Support (SU-557512, December 2) confirmed that the Management API
+returns uncompressed ESZIP and that retrieving the stored compiled v6 bundle
+is unsupported. Source redeployment is the supported rollback approach.
 
-E64 independently rehashed the three dashboard-captured files in the archived
-deletion evidence. All three matched their recorded per-file digests.
-
-If a compiled candidate becomes available, compare the bytes to the recorded v6
-digest before describing it as the deployed artifact:
-
-```sh
-test "$(shasum -a 256 "$v6_bundle" | awk '{print $1}')" = \
-  b3f05b26de612852a9a7778cf1f9453b71e243ac8e084f0725b7597f67d9d297
-```
-
-Retain the confirmed revision, JWT configuration, and toolchain/dependency
-manifest alongside any future deployable artifact. The source ZIP remains useful
-for compatibility review. Preserving v6 in place makes byte-identical
-replacement of v6 unnecessary for this staged route.
+The unchanged three-file closure matched the E17 Dashboard capture and evidence
+ZIP, E41 source ZIP, and E52 CLI download tied to active revision 6 with legacy
+gateway JWT verification enabled. The provider digest is historical metadata.
+The source package, SHA256 manifest, evidence and operator commands are in the
+migration delivery `Executev2-deleteUserData-v6-source-rollback.zip`.
+Six offline mock assertions passed. Strict Deno 2.8.1 checking reported three
+legacy type errors. The original hosted runtime and resolved SDK are unknown.
+The recorded E67 hosted rollback withdrew staged routes and restored its
+isolated schema. Exact-package hosted bundling, redeployment and behavior remain
+pending. Keep production deletion gated and never invoke the legacy production
+route as a probe. Separate authorization is required for rollout. Code
+restoration cannot recover deleted accounts, rows, files or canceled
+subscriptions. W09, W15 and the release gates retain their existing status.
 
 ## Rehearse activation and shutdown
 

@@ -612,3 +612,32 @@ A successful live App Store entitlement refresh replaces the pending confirmatio
 ## 2026-11-17 — Return the startup deadline before a stuck SDK refresh
 
 A structured task group waits for canceled children, so an SDK refresh that ignores cancellation could keep the launch screen loading after Execute's deadline. Race the two results independently, close the result stream after the first result, and cancel both workers at the boundary. The caller can show Retry immediately and a late restoration result cannot activate a screen. Underlying SDK storage effects remain separate.
+
+## 2026-12-03 — Legacy deletion source rollback
+
+Supabase Support (SU-557512, December 2) confirmed that the Management API
+returns uncompressed ESZIP and that retrieving the stored compiled v6 bundle
+is unsupported. Source redeployment is the supported rollback approach.
+
+The unchanged three-file closure matched the E17 Dashboard capture and evidence
+ZIP, E41 source ZIP, and E52 CLI download tied to active revision 6 with legacy
+gateway JWT verification enabled. The provider digest is historical metadata.
+The source package, SHA256 manifest, evidence and operator commands are in the
+migration delivery `Executev2-deleteUserData-v6-source-rollback.zip`.
+Six offline mock assertions passed. Strict Deno 2.8.1 checking reported three
+legacy type errors. The original hosted runtime and resolved SDK are unknown.
+The recorded E67 hosted rollback withdrew staged routes and restored its
+isolated schema. Exact-package hosted bundling, redeployment and behavior remain
+pending. Keep production deletion gated and never invoke the legacy production
+route as a probe. Separate authorization is required for rollout. Code
+restoration cannot recover deleted accounts, rows, files or canceled
+subscriptions. W09, W15 and the release gates retain their existing status.
+
+## 2026-12-04 — Verify the W09 foundation and isolate the first endpoint candidate
+
+The hosted v6 source rehearsal passed with JWT verification and synthetic
+records. Production now has the guarded upload cutover and the deletion
+database foundation. The guarded endpoint candidate is limited to one
+explicitly configured synthetic email account on an isolated project. Keep
+it gated until its end-to-end lifecycle is verified, then qualify provider
+ownership and Apple custody separately.

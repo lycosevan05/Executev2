@@ -909,3 +909,23 @@ work. See the single [current handoff and detailed evidence](reports/2026-11-08-
   The same email registered a new Auth UUID and billing customer ID with
   no Premium projection. The production cutover still needs the guarded
   replacement and migration of the testers on build 17.
+
+## 2026-12-03 — Legacy deletion source rollback
+
+Supabase Support (SU-557512, December 2) confirmed that the Management API
+returns uncompressed ESZIP and that retrieving the stored compiled v6 bundle
+is unsupported. Source redeployment is the supported rollback approach.
+
+The unchanged three-file closure matched the E17 Dashboard capture and evidence
+ZIP, E41 source ZIP, and E52 CLI download tied to active revision 6 with legacy
+gateway JWT verification enabled. The provider digest is historical metadata.
+The source package, SHA256 manifest, evidence and operator commands are in the
+migration delivery `Executev2-deleteUserData-v6-source-rollback.zip`.
+Six offline mock assertions passed. Strict Deno 2.8.1 checking reported three
+legacy type errors. The original hosted runtime and resolved SDK are unknown.
+The recorded E67 hosted rollback withdrew staged routes and restored its
+isolated schema. Exact-package hosted bundling, redeployment and behavior remain
+pending. Keep production deletion gated and never invoke the legacy production
+route as a probe. Separate authorization is required for rollout. Code
+restoration cannot recover deleted accounts, rows, files or canceled
+subscriptions. W09, W15 and the release gates retain their existing status.

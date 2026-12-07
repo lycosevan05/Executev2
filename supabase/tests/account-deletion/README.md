@@ -310,12 +310,13 @@ retired references again. Review retention separately.
 The guard covers IDs present in the verified deletion snapshot. An unseen
 Stripe ID, a projection that carries no retired ID, or an email-only RevenueCat
 projection still needs durable provider attribution. The guard does not
-coordinate Storage writes or supply the exact deployed v6 rollback artifact.
+coordinate Storage writes. See the [source rollback update](../../../docs/w09-production-rollout.md#2026-12-03--legacy-deletion-source-rollback).
 
 ## Staged acceptance
 
-1. Establish the exact v6 rollback artifact or provider-confirmed bytes. Review
-   the isolated schema rollout and rollback. Apply the candidate only to a
+1. Qualify the [verified historical v6 source package](../../../docs/w09-production-rollout.md#2026-12-03--legacy-deletion-source-rollback)
+   on a separately approved isolated project before replacing the legacy slug.
+   Review the isolated schema rollout and rollback. Apply the candidate only to a
    separately authorized isolated project after checking historical ownership
    counts and every path that deletes Auth users. If installed, remove the
    `live auth for legacy entities` policies before dropping their private

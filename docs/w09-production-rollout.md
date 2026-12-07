@@ -105,8 +105,8 @@ that retry and verify which provider authorization the receipt covers.
    drain, billing identity and Apple grant handling are verified together.
    Include the existing v6 route in compatibility and retirement planning. Old
    web and Capacitor clients still call that route, and replacing it requires a
-   separately verified recovery plan. The captured v6 source and provider
-   digest establish the legacy baseline. Keep v6 in place while rehearsing the
+   separately verified recovery plan. The preserved v6 source establishes the legacy baseline. See the December 4
+   hosted rehearsal and preflight below. Keep v6 in place while rehearsing the
    new endpoint. Test deletion only with an approved disposable account and
    independent readback.
 3. To restore E71 upload preparation, disable deletion, independently confirm
@@ -181,3 +181,145 @@ To roll back a client delivery, stop assigning build 19 and retain the
 supported build and current Storage admission. For a later database cutover,
 use the existing writer-cutover reversal after verifying that in-flight work
 is terminal. Keep retirement markers while late billing events can arrive.
+
+## 2026-12-03 — Legacy deletion source rollback
+
+Supabase Support (SU-557512, December 2) confirmed that the Management API
+returns uncompressed ESZIP and that retrieving the stored compiled v6 bundle
+is unsupported. Source redeployment is the supported rollback approach.
+
+The unchanged three-file closure matched the E17 Dashboard capture and evidence
+ZIP, E41 source ZIP, and E52 CLI download tied to active revision 6 with legacy
+gateway JWT verification enabled. The provider digest is historical metadata.
+The source package, SHA256 manifest, evidence and operator commands are in the
+migration delivery `Executev2-deleteUserData-v6-source-rollback.zip`.
+Six offline mock assertions passed. Strict Deno 2.8.1 checking reported three
+legacy type errors. The original hosted runtime and resolved SDK are unknown.
+The recorded E67 hosted rollback withdrew staged routes and restored its
+isolated schema. Exact-package hosted bundling, redeployment and behavior remain
+pending. Keep production deletion gated and never invoke the legacy production
+route as a probe. Separate authorization is required for rollout. Code
+restoration cannot recover deleted accounts, rows, files or canceled
+subscriptions. W09, W15 and the release gates retain their existing status.
+
+## 2026-12-04 — Production preflight and rollout hold
+
+The exact historical v6 source passed hosted deployment and JWT verification
+on the Free rehearsal project. The download matched all three source hashes.
+The synthetic target lost two goals, and the witness, both Auth identities
+and both Storage objects survived. The temporary route and data were removed.
+
+Fresh Executev2 dashboard and SELECT readbacks show the v6 baseline listed,
+guarded upload deployment count 1, exact dispatch installed, zero pending
+dispatches or closed admissions, and neither canonical-only policy nor the
+guarded closure RPC. The production billing fence, verified billing read,
+Checkout admission, and Apple custody prerequisites are absent. Eight legacy
+RevenueCat-linked rows remain unverified. No production write was performed.
+
+The W09 production preflight delivery pins the cutover and reversal SQL by
+SHA-256. Eight fresh local PostgreSQL groups and seven guarded/staged Deno
+tests passed. Hold the upload cutover pending verified writer replacement
+and drain, including legacy TestFlight, web, privileged, signed and resumable
+writers. Treat production deletion as a later decision. The guarded release
+slug still needs an entrypoint and hosted readiness wiring. Approval for
+the upload change does not authorize deployments or deletion enablement.
+
+### Legacy client retirement and conditional approval
+
+The owner confirmed that prior legacy iterations have no users and are
+retired. The upload-only policy/RPC cutover and scoped reversal are approved
+once current Storage drain and privileged-writer checks pass. Retain the
+legacy artifacts for evidence. No application or data removal is required
+for this approved policy change.
+
+Current tracked client upload code routes through guardedStorageUpload.
+The source inventory does not cover external jobs with service or S3 access.
+Supabase documents a two-hour signed-upload lifetime and a 24-hour ordinary
+resumable session lifetime, and permits an already verified final request to
+finish after expiry. Establish last issuance or activity from available logs
+and account for in-flight work independently. Existing signed URLs can survive
+RLS changes. Use the [Supabase Storage upload FAQ](https://supabase.com/docs/guides/storage/uploads/faq).
+
+The production Logs Explorer opened, but the browser session did not expose
+readable controls or results for the fresh window. Existing SELECT readback
+and the historical gateway window cannot fill that gap. Keep cutover pending
+until the conditional approval criteria are verified.
+
+### Upload cutover complete and account deletion preparation
+
+Executev2 now has the two canonical-only upload policies and the service-only
+closure RPC. A disposable production owner verified guarded uploads and the
+direct-write denial, then was removed with its exact test files. See [Progress
+Log row 244](https://docs.google.com/spreadsheets/d/1_OzvTKdgPQoWczXRffeqoZuHOj5Nh2tlQ1xYuJYecLY/edit#gid=1001&range=A244:G244).
+
+Fresh read-only production evidence confirmed the deletion foundation, verified
+billing contracts, Checkout admission and Apple custody are absent. Eight
+unverified legacy RevenueCat projections remain. The dedicated December 4
+deletion cutover package contains the production catalog snapshot, atomic
+foundation SQL and scoped reversal. PostgreSQL 17 verified exact restoration
+with guarded uploads still active and direct uploads still blocked. Seventeen
+guarded, staged and Apple tests passed locally. No hosted change was made.
+
+The first approval covers only the four database safeguards and their scoped
+reversal. Keep the deletion client gated through this step. The release route
+still needs an entrypoint and hosted readiness verification. The existing
+App Store deletion verifier only admits Sandbox records. Production paid
+ownership, Apple custody and the signed canary require separate evidence
+before broader activation.
+
+### Missing entity ownership prerequisite on Executev2
+
+The December 4 pre-apply catalog comparison matched all 532 entries. A check
+against the exact SQL found that production lacked all 19 restrictive entity
+ownership policies required before installing the live-Auth policies. The
+original local rehearsal had installed the prerequisite through all migrations.
+Production was held before any write or fixture creation. Aggregate inspection
+found eight UUID-less rows with consistent, current Auth email matches, zero
+conflicting claims and zero orphaned UUIDs. Legacy RevenueCat ownership remains
+unverified.
+
+The rollout packet's ownership-policy addendum contains the revised atomic
+install and matching reversal. A fresh local rehearsal without the prerequisite
+proved the original transaction refused the baseline, then verified the expanded
+install and exact rollback with guarded upload admission still enabled. Adding
+the policies changes production data access and requires approval of the
+expanded scope.
+
+### Expanded database safeguards applied and verified
+
+The expanded, hash-verified package was applied to Executev2 on December 4
+after the production catalog matched the 532-entry baseline. All prior
+catalog definitions remained identical. Readback confirmed the 19 additional
+ownership policies and corresponding live-Auth policies, binding triggers,
+UUID constraints and service-role retirement RPC. The eight unverified
+RevenueCat projections were unchanged in aggregate.
+
+A disposable signed-in owner wrote and read a normal goal and a legacy
+email-attributed goal that was bound to the Auth UUID. The guarded upload
+returned HTTP 201 and independent Storage readback matched the bytes.
+Direct upload returned HTTP 400 with an RLS rejection, and origin readback
+confirmed no object. Both goals, the exact test files and the temporary Auth
+account were removed and their absence verified. No rollback was needed.
+
+All deployed Edge Function revisions remained unchanged. Guarded upload is
+active and the new guarded deletion route is still gated. Proceed with
+isolated entrypoint, billing and Apple custody qualification before requesting
+approval for a signed production deletion canary. See [Progress Log row
+247](https://docs.google.com/spreadsheets/d/1_OzvTKdgPQoWczXRffeqoZuHOj5Nh2tlQ1xYuJYecLY/edit#gid=1001&range=A247:G247).
+
+### Versioned SQL and isolated endpoint candidate
+
+The exact applied [foundation SQL](../supabase/tests/account-deletion/install-deletion-foundation-with-ownership-policies.sql)
+and its [scoped reversal](../supabase/tests/account-deletion/reverse-deletion-foundation-with-ownership-policies.sql)
+are versioned alongside the test fixtures. The applied SQL is outside the
+automatic migration chain. Its SHA-256 is
+`27dbfd6b9205dd5914e7425cc3500c8e7f5304f9daf919cb5280568781aecb28`.
+The reversal SHA-256 is
+`57ed8c30d85f71afb87b9078551122841a170cb634b7e0bed4d663a22c61e21a`.
+
+The `deleteUserData-guarded` candidate now has a JWT-verified entrypoint and
+an isolated, service-only readiness SQL file. It only admits an explicitly
+configured synthetic email and Auth UUID. Type-checking and the handler tests
+passed. The synthetic account lifecycle still needs an isolated end-to-end
+run. Production remained gated and provider-linked owners are outside this
+candidate.
